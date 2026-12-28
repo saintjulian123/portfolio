@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="A computational study of adaptive trailing-edge camber on a Cessna 172P.">
+  <title>Can a shape-changing wing pay for itself? — Julian Nthoyiwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <header class="topbar project-topbar">
+    <a class="brand" href="index.html#home" aria-label="Julian Nthoyiwa home"><span class="brand-mark">✳</span><span>Julian Nthoyiwa</span></a>
+    <a class="back-link" href="index.html#work">← Back to workboard</a>
+    <a class="contact-link" href="mailto:nthoyiwaj@gmail.com">Say hello <span>↗</span></a>
+  </header>
+  <main class="project-page">
+    <article>
+      <header class="project-hero">
+        <p class="eyebrow"><span class="status-dot"></span> RESEARCH · 2026</p>
+        <h1>Can a shape-changing wing pay for itself?</h1>
+        <p class="project-deck">Adaptive trailing-edge camber on a Cessna 172P · Computational study · 2026</p>
+        <p class="project-opening">As an aircraft burns fuel it gets lighter, and the best curve (camber) for its wing can change. A flexible trailing edge could follow that change, but the mechanism weighs something, draws electricity and disturbs the wing surface. I wanted to know whether the power it saves is enough to cover what it costs.</p>
+        <p class="project-result"><strong>In my model, it isn't quite.</strong> An optimised fixed wing came out ahead. The closest case fell short by 0.88 W, small enough that my assumptions could change the answer. Nothing has been built or flight tested.</p>
+        <div class="project-actions"><a class="button button-light" href="https://drive.google.com/file/d/1bS40t1mgUc_V6ilTa9xLpYC59sbQChvH/view?usp=sharing" target="_blank" rel="noreferrer">Read the report <span>↗</span></a><a class="button button-quiet" href="https://github.com/saintjulian123/cessna-172p-trailing-edge-morphing" target="_blank" rel="noreferrer">View on GitHub <span>↗</span></a></div>
+        <p class="project-tools"><span>TOOLS</span> Python, AeroSandbox, NeuralFoil, XFOIL</p>
+      </header>
+
+      <section class="project-section">
+        <p class="eyebrow">01 / BREAK-EVEN</p><h2>The closest case</h2>
+        <div class="table-wrap"><table><thead><tr><th>Power balance, lightweight design</th><th>Useful power</th></tr></thead><tbody><tr><td>Saving, allowing for wing flexibility</td><td>+12.71 W</td></tr><tr><td>Extra surface drag</td><td>−3.55 W</td></tr><tr><td>Electricity</td><td>−0.69 W</td></tr><tr><td>Carrying 0.80 kg of equipment</td><td>−9.36 W</td></tr><tr class="net-row"><td><strong>Net</strong></td><td><strong>−0.88 W</strong></td></tr></tbody></table></div>
+        <p>With everything else held fixed, the mechanism would break even at 0.7244 kg, about 76 g lighter than I estimated. That relies on a power cost per kilogram borrowed from a different installation in the model.</p>
+        <figure class="project-figure"><button class="figure-button" type="button" aria-label="Enlarge figure: power balance by added mass"><img src="assets/project1_assets/fig06.svg" alt="Required and available power plotted against added mass for three designs." loading="lazy"><span class="zoom-hint">Tap to enlarge</span></button><figcaption>Left: the lightweight design needs slightly more power than it saves at 0.80 kg. Right: the heavier designs are much further from break-even.</figcaption></figure>
+      </section>
+
+      <section class="project-section">
+        <p class="eyebrow">02 / METHOD</p><h2>How I did it</h2>
+        <ul class="method-list"><li><strong>Fair comparison.</strong> For each set of cruise conditions, the flexible wing had to beat one fixed shape optimised for that same set, not just the standard Cessna wing.</li><li><strong>Matched flight.</strong> Both wings flew at the same speed and altitude, with the aircraft balanced in pitch.</li><li><strong>Bending.</strong> I compared three deflection shapes and chose a quartic, <span class="math-inline"><i>φ</i>(<i>s</i>) = 2<i>s</i><sup>3</sup> − <i>s</i><sup>4</sup></span>, which joins the fixed wing with no sudden change in curvature.</li><li><strong>Effort.</strong> Virtual work linked the air pressure on the skin to the force needed from the drive.</li></ul>
+        <figure class="project-figure"><button class="figure-button" type="button" aria-label="Enlarge figure: deflection shapes"><img src="assets/project1_assets/fig02.svg" alt="Curves of three bending shapes and of trailing-edge offset along the flexible section." loading="lazy"><span class="zoom-hint">Tap to enlarge</span></button><figcaption>The three deflection shapes compared (left) and the upward movement of the trailing edge (right).</figcaption></figure>
+        <figure class="project-figure"><button class="figure-button" type="button" aria-label="Enlarge figure: flexible wing region"><img src="assets/project1_assets/fig01.svg" alt="Wing planform with the flexible region shaded, beside a plot of spanwise weighting." loading="lazy"><span class="zoom-hint">Tap to enlarge</span></button><figcaption>The flexible region on the right wing and how the movement fades out at each end.</figcaption></figure>
+      </section>
+
+      <section class="project-section">
+        <p class="eyebrow">03 / DESIGN TARGET</p><h2>A design target</h2>
+        <p>I also turned the balance around: for a given added mass, how much must the wing save to be worth fitting?</p>
+        <div class="equation"><math display="block" aria-label="epsilon sub req equals K superscript star mu plus lambda mu squared plus Phi"><mrow><msub><mi>ε</mi><mtext>req</mtext></msub><mo>=</mo><msup><mi>K</mi><mo>*</mo></msup><mi>μ</mi><mo>+</mo><mi>λ</mi><msup><mi>μ</mi><mn>2</mn></msup><mo>+</mo><mi>Φ</mi></mrow></math></div>
+        <p>ε_req is the fraction of cruise power that must be saved. μ is added mass divided by aircraft mass. K* and λ describe how the adaptive aircraft's power rises with mass, relative to the fixed wing's power. Φ covers surface drag, electricity and other penalties.</p>
+        <p>It is a screening tool. Another aircraft would need its own data.</p>
+      </section>
+
+      <section class="project-section">
+        <p class="eyebrow">04 / OTHER CONDITIONS</p><h2>Across other conditions</h2>
+        <ul class="result-list"><li>When only aircraft mass changed, adjusting the camber saved at most 1.97 W.</li><li>With loading held fixed, 4 of 14 cruise conditions left some margin after surface drag and electricity (at most 3.41 W), before paying for mass.</li><li>When loading and flight conditions changed together, all 12 eligible installation estimates showed a loss.</li></ul>
+        <p>These three comparisons use different fixed shapes, so their numbers should not be combined.</p>
+        <figure class="project-figure"><button class="figure-button" type="button" aria-label="Enlarge figure: savings across cruise conditions"><img src="assets/project1_assets/fig10.svg" alt="Power saving and remaining margin across fourteen cruise conditions." loading="lazy"><span class="zoom-hint">Tap to enlarge</span></button><figcaption>The saving depends strongly on the flight condition.</figcaption></figure>
+      </section>
+
+      <section class="project-section next-steps">
+        <p class="eyebrow">05 / NEXT</p><h2>Where I'm taking this</h2>
+        <p>Next is a higher-fidelity computational study. The closest result depends on a very small difference between two wings, and I want to see whether it holds with better models:</p>
+        <ol><li>CFD of the fixed and adaptive wings at the same lift and speed, with mesh and transition sensitivity checks.</li><li>Structural analysis of a representative wing bay in Ansys, including the skin, to find the shape it actually takes under load.</li><li>Coupling the two, so the air loads and the deformed shape agree.</li><li>Updating the break-even balance with the new results.</li></ol>
+        <p>This stays computational. I have no plans to build or test hardware at this stage.</p>
+      </section>
+      <footer class="project-end"><div class="project-actions"><a class="button button-light" href="https://drive.google.com/file/d/1bS40t1mgUc_V6ilTa9xLpYC59sbQChvH/view?usp=sharing" target="_blank" rel="noreferrer">Read the report <span>↗</span></a><a class="button button-quiet" href="https://github.com/saintjulian123/cessna-172p-trailing-edge-morphing" target="_blank" rel="noreferrer">View on GitHub <span>↗</span></a></div><a class="back-link end-back" href="index.html#work">← Back to workboard</a></footer>
+    </article>
+  </main>
+</body>
+</html>
